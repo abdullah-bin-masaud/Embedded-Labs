@@ -1,0 +1,15 @@
+name: simulations
+on: [push, pull_request]
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Logic simulations of the three labs
+        run: |
+          for d in pic18-attendance-system pic18-signal-unit sensor-alert-circuits; do
+            echo "== $d"; (cd $d && python simulation/*.py)
+          done
